@@ -1,0 +1,58 @@
+/* 구성원 */
+
+.l-row{display:flex;gap:1px;height:172px;background:#D9DAD5;border:1px solid #D9DAD5;border-top:0}
+.l-tile{position:relative;flex:1 1 0;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:26px 28px 24px;background:#FFFFFF;color:#1D201D;transition:flex-grow .5s cubic-bezier(.22,.7,.2,1),background-color .2s}
+.l-tile:hover,.l-tile[aria-current="page"]{flex-grow:1.8;background:#1B2420;color:#EEEAE1}
+.l-row:hover .l-tile[aria-current="page"]:not(:hover){flex-grow:1;background:#FFFFFF;color:#1D201D}
+.l-tn{position:relative;z-index:1;font-size:19px;font-weight:600;line-height:1.3;letter-spacing:.04em;white-space:nowrap}
+.l-tt{position:relative;z-index:1;font-size:13px;color:#6E7168;white-space:nowrap;transition:color .2s}
+.l-tile:hover .l-tt,.l-tile[aria-current="page"] .l-tt{color:#C9CCC3}
+.l-row:hover .l-tile[aria-current="page"]:not(:hover) .l-tt{color:#6E7168}
+.l-timg{position:absolute;top:0;right:0;width:60%;height:100%;max-width:none;object-fit:cover;object-position:50% 20%;opacity:0;filter:saturate(.9);-webkit-mask-image:linear-gradient(to left,#000 40%,transparent);mask-image:linear-gradient(to left,#000 40%,transparent);transition:opacity .45s ease;pointer-events:none}
+.l-tile:hover .l-timg,.l-tile[aria-current="page"] .l-timg{opacity:1}
+.l-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(27,36,32,.72) 0%,rgba(27,36,32,.28) 40%,rgba(27,36,32,0) 100%);opacity:0;transition:opacity .45s ease;pointer-events:none}
+.l-tile:hover::after,.l-tile[aria-current="page"]::after{opacity:1}
+.l-row:hover .l-tile[aria-current="page"]:not(:hover)::after{opacity:0}
+.l-row:hover .l-tile[aria-current="page"]:not(:hover) .l-timg{opacity:0}
+@media (prefers-reduced-motion:reduce){.l-tile,.l-timg,.l-tt{transition:none}}
+
+.l-panel{display:grid;grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);gap:0 56px;align-items:start;height:580px;margin-top:52px}
+.l-photo-in{position:relative;aspect-ratio:3 / 4;background:#E4E5E1;overflow:hidden}
+.l-photo-in img{object-fit:cover;object-position:50% 18%}
+.l-title{font-size:13px;font-weight:600;color:#5F6A4E}
+.l-name{font-family:var(--serif);font-weight:700;font-size:42px;line-height:1.2;letter-spacing:.08em;margin-top:4px;color:#2C3A33}
+.l-intro{margin-top:24px;font-size:15px;line-height:1.9;color:#3B3F38;word-break:keep-all;height:228px;overflow:hidden}
+.l-facts{margin-top:28px;border-top:1px solid #2C3A33;font-size:14px}
+.l-fact{display:grid;grid-template-columns:112px 1fr;border-bottom:1px solid #E6E7E3}
+.l-fact dt,.l-fact dd{padding:15px 0}
+.l-fact dt{color:#6E7168}
+.l-fact dd{font-weight:600;color:#3A4740;word-break:keep-all}
+.l-col3{height:100%;display:flex;flex-direction:column;min-height:0;border-left:1px solid #E6E7E3;padding-left:48px}
+.l-lbl{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:#5F6A4E;letter-spacing:.02em}
+.l-lbl::after{content:"";flex:1;height:1px;background:#E6E7E3}
+.l-list + .l-lbl{margin-top:32px}
+.l-list{margin-top:14px;display:grid;gap:7px;font-size:14px;line-height:1.65;color:#3B3F38}
+.l-list li{display:grid;grid-template-columns:auto 1fr;gap:8px;word-break:keep-all}
+.l-list li > span:first-child{color:#5F6A4E}
+.l-acts{flex:1;min-height:0;overflow-y:auto;align-content:start;gap:6px;font-size:13.5px;line-height:1.6;scrollbar-width:thin;scrollbar-color:#D9DAD5 transparent;padding-right:6px}
+.l-acts.is-open{border-bottom:1px solid #E6E7E3}
+.l-more{align-self:flex-start;flex:none;font:600 13px var(--sans);color:#1D201D;background:none;border:0;padding:0 0 2px;border-bottom:1px solid currentColor;cursor:pointer;margin-top:12px}
+.l-more:hover{color:#5F6A4E}
+
+@media (max-width:1180px){
+  .l-panel{grid-template-columns:260px minmax(0,1fr);gap:40px;height:auto}
+  .l-intro{height:auto}
+  .l-col3{grid-column:1 / -1;border-left:0;padding-left:0;border-top:1px solid #E6E7E3;padding-top:28px;height:auto}
+  .l-acts{overflow:visible}
+}
+@media (max-width:860px){
+  .l-row{height:auto;flex-wrap:wrap}
+  .l-tile{flex:1 1 45%;min-height:84px;padding:16px 16px 14px}
+  .l-tile:hover,.l-tile[aria-current="page"]{flex-grow:1}
+  .l-tn{font-size:17px}
+  .l-panel{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:32px}
+  .l-photo{max-width:220px}
+  .l-name{font-size:32px}
+  .l-intro{margin-top:16px}
+  .l-col3{padding-top:24px}
+}
