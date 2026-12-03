@@ -233,3 +233,7 @@ textarea.v-in{height:88px;padding:12px 14px;resize:vertical;line-height:1.6}
   .v-facts > div{border-left:0 !important}
   .v-cl,.v-cr{padding:44px 20px}
 }
+
+/* 목업(GitHub Pages)에서 양식 대신 보이는 전화 버튼 */
+.v-btn-tel{display:flex;align-items:center;justify-content:center;padding:0 26px}
+.v-btn-tel:hover{color:#EEEAE1}

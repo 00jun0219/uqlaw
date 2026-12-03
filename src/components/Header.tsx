@@ -5,9 +5,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/content/site";
+import { samePath } from "@/lib/asset";
 
 function isCurrent(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(href + "/");
+  return samePath(pathname, href) || pathname.startsWith(href + "/");
 }
 
 export default function Header() {

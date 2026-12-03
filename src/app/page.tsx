@@ -6,6 +6,7 @@ import { findColumn } from "@/content/columns";
 import { lawyerHref, lawyers } from "@/content/lawyers";
 import { practiceFields, practiceHref } from "@/content/practice";
 import { mapEmbed, mapLink, site } from "@/content/site";
+import { asset } from "@/lib/asset";
 import { consultEnabled } from "@/lib/consult";
 
 const slides = [
@@ -285,8 +286,7 @@ export default function Home() {
         <div
           className="v-cl"
           style={{
-            backgroundImage:
-              "linear-gradient(rgba(27,36,32,.84),rgba(27,36,32,.92)),url(/images/office/exterior.jpg)",
+            backgroundImage: `linear-gradient(rgba(27,36,32,.84),rgba(27,36,32,.92)),url(${asset("/images/office/exterior.jpg")})`,
           }}
         >
           <h2 className="v-h2c">오시는 길</h2>

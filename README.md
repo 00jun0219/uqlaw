@@ -23,6 +23,16 @@ npm run build   # 배포용 빌드
 npm run lint
 ```
 
+## 목업 배포 (GitHub Pages)
+
+지금은 확인용 목업을 GitHub Pages에 올려 둡니다: https://00jun0219.github.io/uqlaw/
+
+- `main`에 올리면 `.github/workflows/pages.yml`이 자동으로 빌드해 배포합니다.
+- 목업 빌드는 `GITHUB_PAGES=true`일 때만 정적 사이트 설정으로 바뀝니다(`next.config.ts`). 로컬과 Vercel 빌드에는 영향이 없습니다.
+- 목업에서는 상담 예약 양식 대신 전화 안내가 나오고, 검색엔진에 나오지 않게 막혀 있습니다.
+
+**Vercel로 옮길 때:** Vercel에 저장소를 연결하고 환경 변수(상담 양식)와 도메인을 넣은 뒤, GitHub 저장소 Settings → Pages를 끄고 `.github/workflows/pages.yml`을 지웁니다. 코드는 고치지 않아도 됩니다.
+
 ## 내용 고치기
 
 글과 정보는 모두 `src/content/` 안에 있습니다. 화면 코드를 건드리지 않고 이 파일들만 고치면 됩니다.

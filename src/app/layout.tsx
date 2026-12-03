@@ -39,6 +39,8 @@ export const metadata: Metadata = {
     images: [{ url: "/images/hero/shelf.jpg" }],
   },
   formatDetection: { telephone: false, address: false, email: false },
+  // GitHub Pages 목업은 검색엔진에 나오지 않게 합니다.
+  ...(process.env.NEXT_PUBLIC_STATIC_MOCKUP ? { robots: { index: false, follow: false } } : {}),
 };
 
 export const viewport: Viewport = {
