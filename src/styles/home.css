@@ -53,7 +53,8 @@
 .v-fact-d{font-size:14px;color:#C3C5BC;margin-top:4px}
 
 /* 구성원 */
-.v-lgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 32px}
+/* 변호사 수만큼 한 줄에 놓습니다(최대 5명). 좁은 화면에서는 3명, 2명씩. */
+.v-lgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 24px}
 .v-lcard{display:flex;flex-direction:column;color:inherit}
 .v-lph{position:relative;aspect-ratio:4 / 5;background:#E4E5E1;overflow:hidden;border-radius:4px;transition:transform .6s cubic-bezier(.22,.7,.2,1),box-shadow .6s ease;will-change:transform}
 .v-lph img{object-fit:cover;object-position:50% 18%;transition:filter .6s ease}
@@ -191,6 +192,7 @@ textarea.v-in{height:88px;padding:12px 14px;resize:vertical;line-height:1.6}
 .v-note a{text-decoration:underline;font-weight:600}
 
 @media (max-width:1100px){
+  .v-lgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}
   .v-mrow{flex-wrap:wrap;height:auto}
   .v-mtile{flex:1 1 30%;min-height:150px}
   .v-mtile:hover,.v-mtile:focus-visible{flex-grow:1}

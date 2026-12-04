@@ -43,7 +43,7 @@ export default function LawyerProfile({ lawyer: l }: { lawyer: Lawyer }) {
         <List items={l.edu} />
         <div className="l-lbl">경력</div>
         <List items={l.career} />
-        <div className="l-lbl">주요 활동</div>
+        <div className="l-lbl">{l.actsLabel ?? "주요 활동"}</div>
         <LawyerActs key={l.slug} acts={l.acts} />
       </div>
     </section>
