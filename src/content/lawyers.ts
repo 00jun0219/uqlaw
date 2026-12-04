@@ -177,7 +177,7 @@ export const lawyers: Lawyer[] = [
   {
     slug: "kim",
     name: "김웅수",
-    title: "변호사",
+    title: "파트너 변호사",
     photo: "/images/lawyers/kim.jpg",
     cardPhoto: "/images/lawyers/kim.jpg",
     tagline: "재개발·재건축 · 손실보상 · 민사·행정",
