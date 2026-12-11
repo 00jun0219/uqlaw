@@ -9,9 +9,6 @@ import "@/styles/practice.css";
 import "@/styles/cases.css";
 import "@/styles/columns.css";
 import "@/styles/location.css";
-import FloatBar from "@/components/FloatBar";
-import Footer from "@/components/Footer";
-import Header from "@/components/Header";
 import { site } from "@/content/site";
 
 // 윤익 소개 페이지의 영문 문구에만 쓰는 글꼴
@@ -50,12 +47,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={cormorant.variable} data-scroll-behavior="smooth">
-      <body>
-        <Header />
-        <FloatBar />
-        {children}
-        <Footer />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

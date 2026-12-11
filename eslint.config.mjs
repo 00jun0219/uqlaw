@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // 목업 빌드 중 잠시 옮겨 두는 폴더
+    ".pages-aside/**",
   ]),
 ]);
 

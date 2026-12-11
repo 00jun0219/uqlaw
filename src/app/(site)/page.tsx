@@ -1,13 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import ConsultForm from "@/components/ConsultForm";
-import { homeFlow, type Item } from "@/content/cases";
-import { findColumn } from "@/content/columns";
+import ColumnLink from "@/components/ColumnLink";
+import type { Item } from "@/content/cases";
+import type { Column } from "@/content/columns";
 import { lawyerHref, lawyers } from "@/content/lawyers";
 import { practiceFields, practiceHref } from "@/content/practice";
 import { mapEmbed, mapLink, site } from "@/content/site";
 import { asset } from "@/lib/asset";
 import { consultEnabled } from "@/lib/consult";
+import { getPublished } from "@/lib/content";
+import { homeColumns, homeFlow } from "@/lib/posts";
 
 const slides = [
   { src: "/images/hero/shelf.jpg", pos: "30% 55%" },
@@ -57,7 +60,7 @@ function FlowCard({ item, duplicate }: { item: Item; duplicate: boolean }) {
           )}
         </div>
         <div className="v-cbody">
-          <div className={`v-chd${review ? " is-review" : ""}`}>{review ? item.quote : item.home?.title}</div>
+          <div className={`v-chd${review ? " is-review" : ""}`}>{review ? `“${item.quote}”` : item.home?.title}</div>
           {!review && <p>{item.home?.summary}</p>}
           <div className="v-cgrow" />
           <div className="v-cft">
@@ -81,11 +84,29 @@ const playIcon = (cls: string) => (
   </svg>
 );
 
-export default function Home() {
+// 칼럼 작은 카드의 표지 글자. 정해 두지 않은 글은 제목을 그대로 씁니다.
+const THUMB: Record<string, [string, string]> = {
+  "crash-course": ["일타 스캔들", "선재네 집이 위험한 이유"],
+  "interest-of-love": ["사랑의 이해", "은행 회장님께"],
+};
+
+function thumbTitle(c: Column) {
+  const t = THUMB[c.id];
+  if (!t) return c.title;
+  return (
+    <>
+      {t[0]}
+      <br />
+      {t[1]}
+    </>
+  );
+}
+
+export default async function Home() {
   const enabled = consultEnabled();
-  const main = findColumn("glory-school");
-  const second = findColumn("crash-course");
-  const third = findColumn("interest-of-love");
+  const published = await getPublished();
+  const flow = homeFlow(published);
+  const [main, second, third] = homeColumns(published);
 
   return (
     <main>
@@ -204,10 +225,10 @@ export default function Home() {
           <input type="checkbox" id="vcpause" className="v-cpause" aria-label="해결사례 흐름 멈춤" />
           <div className="v-marquee">
             <div className="v-track">
-              {homeFlow.map((item) => (
+              {flow.map((item) => (
                 <FlowCard key={item.id} item={item} duplicate={false} />
               ))}
-              {homeFlow.map((item) => (
+              {flow.map((item) => (
                 <FlowCard key={`${item.id}-2`} item={item} duplicate />
               ))}
             </div>
@@ -232,50 +253,42 @@ export default function Home() {
           </div>
           <div className="v-c3">
             {main && (
-              <a className="v-col v-col-main" href={main.href} target="_blank" rel="noopener">
+              <ColumnLink className="v-col v-col-main" column={main}>
                 <div className="v-cth v-cth-photo">
-                  <Image src="/images/office/meeting-board.jpg" alt="" fill sizes="(max-width: 860px) 100vw, 600px" />
+                  <Image src={main.image || "/images/office/meeting-board.jpg"} alt="" fill sizes="(max-width: 860px) 100vw, 600px" />
                 </div>
                 <div className="v-cmeta">
                   {main.field} · {main.author}
                 </div>
                 <h3>{main.title}</h3>
                 <p>{main.summary}</p>
-              </a>
+              </ColumnLink>
             )}
             {second && (
-              <a className="v-col" href={second.href} target="_blank" rel="noopener">
+              <ColumnLink className="v-col" column={second}>
                 <div className="v-cth v-cth-dark" aria-hidden="true">
                   <div className="v-cth-k">윤익 칼럼 · {second.field}</div>
-                  <div className="v-cth-t">
-                    일타 스캔들
-                    <br />
-                    선재네 집이 위험한 이유
-                  </div>
+                  <div className="v-cth-t">{thumbTitle(second)}</div>
                   <div className="v-cth-a">{second.author}</div>
                 </div>
                 <div className="v-cmeta">
                   {second.field} · {second.author}
                 </div>
                 <h3>{second.title}</h3>
-              </a>
+              </ColumnLink>
             )}
             {third && (
-              <a className="v-col" href={third.href} target="_blank" rel="noopener">
+              <ColumnLink className="v-col" column={third}>
                 <div className="v-cth v-cth-light" aria-hidden="true">
                   <div className="v-cth-k">윤익 칼럼 · {third.field}</div>
-                  <div className="v-cth-t">
-                    사랑의 이해
-                    <br />
-                    은행 회장님께
-                  </div>
+                  <div className="v-cth-t">{thumbTitle(third)}</div>
                   <div className="v-cth-a">{third.author}</div>
                 </div>
                 <div className="v-cmeta">
                   {third.field} · {third.author}
                 </div>
                 <h3>{third.title}</h3>
-              </a>
+              </ColumnLink>
             )}
           </div>
         </div>

@@ -1,15 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { columnFields, columns } from "@/content/columns";
+import ColumnLink from "@/components/ColumnLink";
+import type { Column } from "@/content/columns";
 import { site } from "@/content/site";
+import { columnFields } from "@/lib/posts";
 
 const PER_PAGE = 10;
 
-// 최근 글이 위로 오게. 날짜가 같으면 파일에 적힌 순서를 따릅니다.
-const sorted = [...columns].sort((a, b) => b.date.localeCompare(a.date));
-
-export default function ColumnList() {
+/** columns 는 최근 글이 앞에 오도록 정렬되어 들어옵니다. */
+export default function ColumnList({ columns }: { columns: Column[] }) {
+  const sorted = columns;
   const [field, setField] = useState("전체");
   const [q, setQ] = useState("");
   const [page, setPage] = useState(1);
@@ -26,7 +27,7 @@ export default function ColumnList() {
     <>
       <div className="q-bar">
         <div className="tabs" role="group" aria-label="분야 선택">
-          {columnFields.map((f) => (
+          {columnFields(columns).map((f) => (
             <button
               key={f}
               className="tab"
@@ -58,14 +59,14 @@ export default function ColumnList() {
 
       <div className="q-list" aria-live="polite">
         {shown.map((c) => (
-          <a key={c.id} className="q-item" href={c.href} target="_blank" rel="noopener">
+          <ColumnLink key={c.id} className="q-item" column={c}>
             <h2 className="q-t">{c.title}</h2>
             <div className="q-meta">
               <span>{c.field}</span>
               {c.author}
             </div>
             <p className="q-a">{c.summary}</p>
-          </a>
+          </ColumnLink>
         ))}
         {items.length === 0 && (
           <p className="q-empty">검색 결과가 없습니다. 다른 낱말로 찾아보시거나 {site.tel}으로 문의해 주세요.</p>

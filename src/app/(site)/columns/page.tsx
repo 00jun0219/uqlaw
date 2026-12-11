@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import ColumnList from "@/components/ColumnList";
 import { site } from "@/content/site";
+import { getPublished } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "칼럼",
   description: "드라마와 웹툰 속 장면으로 풀어 보는 윤익 법률사무소 변호사들의 법률 칼럼.",
 };
 
-export default function ColumnsPage() {
+export default async function ColumnsPage() {
+  const { columns } = await getPublished();
   return (
     <main className="sub-main">
       <div className="wrap">
@@ -17,7 +19,7 @@ export default function ColumnsPage() {
             네이버 블로그에서 더 보기
           </a>
         </div>
-        <ColumnList />
+        <ColumnList columns={columns} />
       </div>
     </main>
   );

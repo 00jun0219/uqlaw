@@ -25,6 +25,7 @@
 .c-good mark{background:linear-gradient(transparent 60%,#F3D67A 60%);color:inherit;padding:0 1px}
 .c-goodl{margin-top:10px;font-size:12px;line-height:2;color:#6E7168}
 .c-goodl li::before{content:"• ";color:#B5B8AD}
+.c-photo{display:inline-block;margin-top:14px;font-size:12.5px;font-weight:600;color:#4E5E4A;border-bottom:1px solid currentColor}
 .c-cap{display:block;min-height:98px;margin-top:28px;padding:4px 0 4px 18px;border-left:4px solid #8FA67F;font-size:20px;font-weight:700;line-height:1.5;letter-spacing:-0.015em;color:#1D201D;word-break:keep-all}
 
 @media (max-width:1080px){.c-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

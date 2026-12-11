@@ -1,8 +1,14 @@
 import Link from "next/link";
+import FloatBar from "@/components/FloatBar";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import { site } from "@/content/site";
 
 export default function NotFound() {
   return (
+    <>
+      <Header />
+      <FloatBar />
     <main className="sub-main">
       <div className="wrap">
         <div className="pg-head">
@@ -18,5 +24,7 @@ export default function NotFound() {
         </p>
       </div>
     </main>
+      <Footer />
+    </>
   );
 }
