@@ -29,7 +29,8 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
-      - run: npm run build
+      # 관리자 화면처럼 서버가 필요한 화면은 빼고 정적 사이트로 빌드합니다 (scripts/build-pages.mjs).
+      - run: npm run build:pages
         env:
           GITHUB_PAGES: "true"
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}

@@ -1,16 +1,23 @@
 // 칼럼. 기존 홈페이지에 올라온 경규연 변호사 칼럼 5편입니다.
 // 지금은 기존 홈페이지 글 주소로 연결합니다. 도메인을 새 사이트로 옮기기 전에 본문을 새 사이트로 가져와야 합니다.
-// 관리자 화면을 붙이면 이 파일 대신 데이터베이스에서 읽어 옵니다.
+// 데이터베이스(DATABASE_URL)가 연결되면 이 파일 대신 관리자 화면에서 쓴 글을 읽습니다.
 
 export type Column = {
   id: string;
   field: string;
   author: string;
-  /** 정렬에만 쓰고 화면에는 표시하지 않습니다. */
+  /** 정렬에만 쓰고 화면에는 표시하지 않습니다. (YYYY-MM-DD) */
   date: string;
-  href: string;
+  /** 블로그 등 다른 곳에 있는 글이면 그 주소. 없으면 /columns/아이디 에서 본문을 보여 줍니다. */
+  href?: string;
   title: string;
   summary: string;
+  /** 본문 (간단한 표시: ## 제목, **굵게**, > 인용, - 목록, [글자](주소), ![설명](사진 주소)) */
+  body?: string;
+  /** 대표 사진 주소 */
+  image?: string;
+  /** 메인 페이지 칼럼 자리. 1 = 큰 카드, 2·3 = 작은 카드 */
+  home?: 1 | 2 | 3;
 };
 
 export const columns: Column[] = [
@@ -27,6 +34,7 @@ export const columns: Column[] = [
   {
     id: "crash-course",
     field: "아동",
+    home: 2,
     author: "경규연 변호사",
     date: "2023-02-14",
     href: "http://unqlaw.com/?p=1560",
@@ -47,6 +55,7 @@ export const columns: Column[] = [
   {
     id: "interest-of-love",
     field: "기업",
+    home: 3,
     author: "경규연 변호사",
     date: "2023-01-18",
     href: "http://unqlaw.com/?p=1549",
@@ -57,6 +66,7 @@ export const columns: Column[] = [
   {
     id: "glory-school",
     field: "학교폭력",
+    home: 1,
     author: "경규연 변호사",
     date: "2023-01-04",
     href: "http://unqlaw.com/?p=1544",
@@ -65,9 +75,3 @@ export const columns: Column[] = [
       "문동은은 학교에 알리고 경찰에 신고했지만 아무도 돕지 않았습니다. 주변 학생들의 도움을 비롯해 문동은에게 필요했던 3가지를 짚어 봅니다.",
   },
 ];
-
-export const columnFields = ["전체", "학교폭력", "형사", "아동", "기업"];
-
-export function findColumn(id: string) {
-  return columns.find((c) => c.id === id);
-}
